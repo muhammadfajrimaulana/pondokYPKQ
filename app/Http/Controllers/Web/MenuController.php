@@ -92,4 +92,16 @@ class MenuController extends \App\Http\Controllers\Controller
     {
         return view('web.galeri.video');
     }
+    public function fasilitas()
+    {
+        return view('web.profil.fasilitas');
+    }
+    public function prestasi()
+    {
+        return view('web.profil.prestasi');
+    }
+    public function daftar()
+    {
+        return view('web.daftar');
+    }
 }

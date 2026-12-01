@@ -14,318 +14,154 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        :root {
-            --primary: #004a99;
-            --accent: #ffcc00;
-            --dark-blue: #003366;
-            --secondary-blue: #00529c;
-            --light-bg: #f0f9ff;
-        }
-
-        body { font-family: 'Nunito', sans-serif; background-color: #f8f9fa; overflow-x: hidden; color: #444; }
-
-        /*** Sticky Header Wrapper ***/
-        .header-sticky {
-            position: -webkit-sticky;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-        }
-
-        /*** Topbar ***/
-        .top-bar { background: #212529; color: #fff; padding: 8px 0; font-size: 12px; }
-        .top-bar i { color: var(--accent); }
-        .top-bar a { color: #fff; text-decoration: none; transition: 0.3s; }
-
-        /*** Navbar ***/
-        .navbar-dark .navbar-nav .nav-link {
-            color: #fff !important;
-            font-weight: 600;
-            padding: 20px 15px;
-            text-transform: uppercase;
-            font-size: 13px;
-        }
-        .navbar-dark .navbar-nav .nav-link:hover,
-        .navbar-dark .navbar-nav .nav-link.active { color: var(--accent) !important; }
-
-        /*** Banner Header (Sesuai Halaman Lain) ***/
-        .banner-sejarah-yayasan {
-            position: relative;
-            background: linear-gradient(135deg, var(--secondary-blue) 0%, #003a6e 100%);
-            min-height: 350px;
-            display: flex;
-            align-items: center;
-            color: white;
-            padding: 50px 0 100px 0;
-        }
-        .text-header { font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.1; }
-        .breadcrumb-box {
-            display: inline-flex;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 8px 25px;
-            border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 0.9rem;
-        }
-
-        /*** Contact Layout ***/
-        .contact-container-box {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            margin-top: -60px;
-            position: relative;
-            z-index: 5;
-        }
-
-        .contact-info-card {
-            background: var(--light-bg);
-            padding: 30px;
-            border-radius: 12px;
-            height: 100%;
-            border-left: 5px solid var(--primary);
-        }
-
-        .info-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 25px;
-        }
-        .info-icon {
-            width: 45px;
-            height: 45px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-
-        /*** Footer ***/
-        footer { background: #1a1a1a; color: #d1d1d1; }
-        footer h5 { color: white; font-weight: bold; margin-bottom: 25px; }
-        footer a { color: #d1d1d1; text-decoration: none; transition: 0.3s; }
-        footer a:hover { color: var(--accent); padding-left: 5px; }
-
-        @media (max-width: 991.98px) {
-            .navbar-dark .navbar-nav .nav-link { padding: 10px 15px; }
-            .banner-sejarah-yayasan { min-height: 280px; padding-bottom: 80px; }
-            .contact-container-box { padding: 25px; }
-        }
+        :root { --primary:#1B5E20; --accent:#FBC02D; --dark:#0B3D2E; --soft:#E8F5E9; }
+        body { font-family:'Nunito',sans-serif; background:#f4f8f4; color:#334155; margin:0; padding:0; }
+        .contact-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#06281A 0%,#0B3D2E 45%,#1B5E20 100%);padding:56px 0 110px;color:#fff}
+        .contact-hero::before,.contact-hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+        .contact-hero::before{width:320px;height:320px;right:-80px;top:-120px;background:rgba(255,255,255,.05)}
+        .contact-hero::after{width:220px;height:220px;left:-60px;bottom:-80px;background:rgba(251,192,45,.09)}
+        .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:.45rem 1rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.4px}
+        .hero-title{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.15;margin:1rem 0 .75rem}
+        .hero-title span{color:var(--accent)}
+        .hero-text{max-width:640px;color:rgba(255,255,255,.84);font-size:1rem;line-height:1.8;margin:0}
+        .breadcrumb-box{display:inline-flex;align-items:center;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:8px 22px;border-radius:50px;border:1px solid rgba(255,255,255,.18);font-size:.9rem;margin-top:1.5rem}
+        .contact-wrap{margin-top:-58px;position:relative;z-index:5;padding-bottom:3.5rem}
+        .glass-card{background:#fff;border:1px solid rgba(11,61,46,.06);border-radius:24px;box-shadow:0 18px 45px rgba(15,23,42,.06)}
+        .info-panel{background:linear-gradient(180deg,#0B3D2E 0%,#14532D 100%);color:#fff;border-radius:24px;padding:2rem;height:100%;position:relative;overflow:hidden}
+        .info-panel::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(251,192,45,.12);right:-60px;bottom:-60px;pointer-events:none}
+        .info-panel h4,.form-panel h4,.map-card h4{font-weight:800}
+        .info-panel p{color:rgba(255,255,255,.82);line-height:1.8}
+        .info-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.1);position:relative}
+        .info-item:last-of-type{border-bottom:0;padding-bottom:0}
+        .info-icon{width:46px;height:46px;min-width:46px;border-radius:14px;background:rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;color:#FBC02D;font-size:1.05rem}
+        .info-item h6{font-weight:700;margin-bottom:.2rem;color:#fff}
+        .info-item p,.info-item a{margin:0;color:rgba(255,255,255,.82);font-size:.93rem;line-height:1.7;text-decoration:none}
+        .info-item a:hover{color:#FBC02D}
+        .quick-actions .btn{border-radius:12px;font-weight:700;padding:.65rem 1rem}
+        .form-panel{padding:2rem}
+        .section-label{display:inline-block;color:#1B5E20;background:#E8F5E9;font-size:.78rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;margin-bottom:.75rem}
+        .form-control,.form-select{border-radius:12px;padding:.8rem 1rem;border:1px solid #dbe4dc}
+        .form-control:focus,.form-select:focus{border-color:#81C784;box-shadow:0 0 0 .2rem rgba(27,94,32,.14)}
+        .btn-send{background:linear-gradient(135deg,#14532D,#2E7D32);border:0;border-radius:12px;padding:.9rem 1.25rem;font-weight:700;color:#fff}
+        .btn-send:hover{background:linear-gradient(135deg,#1B5E20,#14532D);color:#fff}
+        .map-card{padding:1.25rem}
+        .map-frame{border-radius:18px;overflow:hidden;border:1px solid #e5ece6}
+        .mini-note{background:#f7fbf7;border:1px solid #e3efe4;border-radius:14px;padding:1rem 1.1rem;color:#4b5563;font-size:.92rem}
+        @media(max-width:991.98px){.contact-hero{padding:48px 0 92px}.contact-wrap{margin-top:-48px}.info-panel,.form-panel{padding:1.5rem}}
     </style>
 </head>
 
 <body>
-    <div class="header-sticky">
-        <div class="top-bar container-fluid px-0 px-lg-5">
-            <div class="row gx-0 align-items-center px-3 text-center text-lg-start">
-                <div class="col-lg-8">
-                    <div class="d-inline-flex align-items-center flex-wrap justify-content-center justify-content-lg-start">
-                        <small class="me-4"><i class="fa fa-map-marker-alt me-2"></i>Jatirejo, Ampelgading</small>
-                        <small class="me-4"><i class="fa fa-phone-alt me-2"></i>+62 878-3052-0112</small>
-                        <small><i class="fa fa-envelope-open me-2"></i>ponpeskhafidulquran@gmail.com</small>
-                    </div>
-                </div>
-                <div class="col-lg-4 text-end d-none d-lg-block px-3">
-                    <div class="d-flex justify-content-end gap-3">
-                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
+@include('web.layout.header')
+    <section class="contact-hero">
+        <div class="container px-4 position-relative">
+            <div class="hero-badge"><i class="bi bi-chat-dots-fill text-warning"></i>Hubungi Pesantren</div>
+            <h1 class="hero-title">Mari Terhubung dengan <br><span>Khafidul Quran</span></h1>
+            <p class="hero-text">Kami siap membantu informasi pendaftaran santri, program pendidikan, kegiatan pesantren, hingga kunjungan ke Pondok Pesantren Modern Khafidul Quran Pemalang.</p>
+            <div class="breadcrumb-box">
+                <a href="{{ route('beranda') }}" class="text-decoration-none text-white">Beranda</a>
+                <i class="fas fa-chevron-right mx-3 text-white-50" style="font-size:.7rem;"></i>
+                <span class="text-warning fw-bold">Kontak</span>
             </div>
         </div>
+    </section>
 
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-5 py-3">
-            <!-- Logo & Nama Sekolah -->
-            <a href="{{ route('beranda') }}" class="navbar-brand p-0 d-flex align-items-center">
-                <img src="{{ asset('img/logo.png') }}" alt="Logo" style="height: 50px; width: auto;" class="me-3">
-                <div class="lh-1">
-                    <span class="fw-bold text-primary text-uppercase d-block" style="font-size: 0.9rem; letter-spacing: 0.5px;">PONDOK PESANTREN MODERN</span>
-                    <span class="fw-bold text-uppercase" style="font-size: 1.1rem; color: #004b87;">KHAFIDUL QURAN PEMALANG</span>
-                </div>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="fa fa-bars"></span>
-            </button>
-            <!-- Daftar Menu -->
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav ms-auto py-0 align-items-lg-center">
-                    <a href="{{ route('beranda') }}" class="nav-item nav-link fw-bold text-uppercase mx-1" style="font-size: 0.85rem;">Beranda</a>
-                    
-                    <div class="nav-item dropdown mx-1">
-                        <a href="#" class="nav-link dropdown-toggle fw-bold text-uppercase text-primary active" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Profil</a>
-                        <div class="dropdown-menu m-0 border-0 shadow-sm">
-                            <a href="{{ route('sejarah') }}" class="dropdown-item">Sejarah</a>
-                            <a href="{{ route('visi') }}" class="dropdown-item">Visi Dan Misi</a>
-                            <a href="{{ route('pengurus') }}" class="dropdown-item">Data Pengurus</a>
-                        </div>
-                    </div>
-                    
-                    <div class="nav-item dropdown mx-1">
-                        <a href="#" class="nav-link dropdown-toggle fw-bold text-uppercase text-dark" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Jenjang</a>
-                        <div class="dropdown-menu m-0 border-0 shadow-sm">
-                            <a href="{{ route('madrasah-tsanawiyah') }}" class="dropdown-item">Madrasah Tsanawiyah</a>
-                            <a href="{{ route('madrasah-aliyah') }}" class="dropdown-item">Madrasah Aliyah</a>
-                        </div>
-                    </div>
-                    
-                    <div class="nav-item dropdown mx-1">
-                        <a href="#" class="nav-link dropdown-toggle fw-bold text-uppercase text-dark" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Berita</a>
-                        <div class="dropdown-menu m-0 border-0 shadow-sm">
-                            <a href="{{ route('kabar-pondok') }}" class="dropdown-item">Kabar Pondok</a>
-                            <a href="{{ route('artikel') }}" class="dropdown-item">Artikel Dan Kajian</a>
-                        </div>
-                    </div>
-                    
-                    <div class="nav-item dropdown mx-1">
-                        <a href="#" class="nav-link dropdown-toggle fw-bold text-uppercase text-dark" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Dokumen</a>
-                        <div class="dropdown-menu m-0 border-0 shadow-sm">
-                            <a href="{{ route('santri') }}" class="dropdown-item">Santri</a>
-                            <a href="{{ route('alumni') }}" class="dropdown-item">Alumni</a>
-                        </div>
-                    </div>
-                    
-                    <div class="nav-item dropdown mx-1">
-                        <a href="#" class="nav-link dropdown-toggle fw-bold text-uppercase text-dark" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Galeri</a>
-                        <div class="dropdown-menu m-0 border-0 shadow-sm">
-                            <a href="{{ route('foto') }}" class="dropdown-item">Foto</a>
-                            <a href="{{ route('video') }}" class="dropdown-item">Video</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </div>
-    <div class="banner-sejarah-yayasan">
-        <div class="container px-4 text-center">
-            <h1 class="text-header">HUBUNGI KAMI</h1>
-            <div class="breadcrumb-box mt-4">
-                <a href="index.html" class="text-decoration-none text-white">Beranda</a>
-                <i class="fas fa-chevron-right mx-3 text-white-50" style="font-size: 0.7rem;"></i>
-                <span class="text-warning fw-bold">Hubungi</span>
-            </div>
-        </div>
-    </div>
-
-    <section class="py-5 pb-5">
+    <section class="contact-wrap">
         <div class="container px-4">
-            <div class="contact-container-box">
-                <div class="row g-5">
+            <div class="glass-card p-3 p-lg-4">
+                <div class="row g-4">
                     <div class="col-lg-5">
-                        <div class="contact-info-card">
-                            <h4 class="fw-bold mb-4" style="color: var(--dark-blue);">Informasi Kontak</h4>
-                            <p class="text-muted mb-5">Silakan hubungi kami untuk informasi pendaftaran santri baru atau pertanyaan lainnya seputar program pondok pesantren.</p>
-                            
+                        <div class="info-panel">
+                            <span class="section-label" style="background:rgba(255,255,255,.12);color:#FBC02D;">Informasi Kontak</span>
+                            <h4 class="mb-3">Kami Siap Membantu</h4>
+                            <p class="mb-4">Hubungi admin pesantren untuk pertanyaan pendaftaran, kegiatan santri, atau informasi umum.</p>
+
                             <div class="info-item">
                                 <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
                                 <div>
-                                    <h6 class="fw-bold mb-1">Alamat Pondok</h6>
-                                    <p class="small text-muted mb-0">Jatirejo, Kec. Ampelgading, Kab. Pemalang, Jawa Tengah</p>
+                                    <h6>Alamat Pondok</h6>
+                                    <p>Jl. Gunung Muria No. 07, Desa Jatirejo, Kec. Ampelgading, Kab. Pemalang, Jawa Tengah</p>
                                 </div>
                             </div>
-
                             <div class="info-item">
                                 <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
                                 <div>
-                                    <h6 class="fw-bold mb-1">Telepon / WhatsApp</h6>
-                                    <p class="small text-muted mb-0">+62 878-3052-0112</p>
+                                    <h6>Telepon / WhatsApp</h6>
+                                    <a href="https://wa.me/6287830520112" target="_blank" rel="noopener">+62 878-3052-0112</a>
                                 </div>
                             </div>
-
                             <div class="info-item">
                                 <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
                                 <div>
-                                    <h6 class="fw-bold mb-1">Email Resmi</h6>
-                                    <p class="small text-muted mb-0">ponpeskhafidulquran@gmail.com</p>
+                                    <h6>Email Resmi</h6>
+                                    <a href="mailto:ponpeskhafidulquran@gmail.com">ponpeskhafidulquran@gmail.com</a>
                                 </div>
+                            </div>
+
+                            <div class="quick-actions d-grid gap-2 mt-4 position-relative">
+                                <a href="https://wa.me/6287830520112" target="_blank" rel="noopener" class="btn btn-warning text-dark"><i class="fab fa-whatsapp me-2"></i>Chat WhatsApp</a>
+                                <a href="mailto:ponpeskhafidulquran@gmail.com" class="btn btn-outline-light"><i class="bi bi-envelope me-2"></i>Kirim Email</a>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-lg-7">
-                        <h4 class="fw-bold mb-4" style="color: var(--dark-blue);">Kirim Pesan</h4>
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="name" placeholder="Nama Anda">
-                                        <label for="name">Nama Lengkap</label>
+                        <div class="form-panel">
+                            <span class="section-label">Kirim Pesan</span>
+                            <h4 class="mb-2" style="color:#0B3D2E;">Sampaikan Pertanyaan Anda</h4>
+                            <p class="text-muted mb-4">Isi formulir di bawah ini, tim kami akan merespons secepat mungkin.</p>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label fw-semibold">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="name" placeholder="Masukkan nama Anda">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="nama@email.com">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label fw-semibold">No. WhatsApp</label>
+                                        <input type="text" class="form-control" id="phone" placeholder="08xxxxxxxxxx">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="subject" class="form-label fw-semibold">Subjek</label>
+                                        <input type="text" class="form-control" id="subject" placeholder="Contoh: Info Pendaftaran">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label fw-semibold">Pesan</label>
+                                        <textarea class="form-control" id="message" rows="5" placeholder="Tulis pesan Anda di sini..."></textarea>
+                                    </div>
+                                    <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                                        <button class="btn btn-send px-4" type="submit"><i class="bi bi-send-fill me-2"></i>Kirim Pesan Sekarang</button>
+                                        <div class="mini-note flex-grow-1"><i class="bi bi-info-circle-fill text-success me-2"></i>Atau hubungi langsung via WhatsApp untuk respon lebih cepat.</div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control" id="email" placeholder="Email Anda">
-                                        <label for="email">Alamat Email</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="subject" placeholder="Subjek">
-                                        <label for="subject">Subjek (Contoh: Info Pendaftaran)</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" placeholder="Pesan Anda" id="message" style="height: 150px"></textarea>
-                                        <label for="message">Pesan Anda</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow" type="submit">KIRIM PESAN SEKARANG</button>
-                                </div>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <div class="glass-card map-card mt-4">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+                    <div>
+                        <span class="section-label">Lokasi</span>
+                        <h4 class="mb-1" style="color:#0B3D2E;">Peta Pondok Pesantren</h4>
+                        <p class="text-muted mb-0">Temukan lokasi Ponpes Modern Khafidul Quran Pemalang dengan mudah.</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Modern+Khafidul+Quran+Pemalang" target="_blank" rel="noopener" class="btn btn-outline-success rounded-pill px-4 fw-bold">
+                        <i class="bi bi-geo-alt-fill me-2"></i>Buka di Google Maps
+                    </a>
+                </div>
+                <div class="map-frame ratio ratio-21x9">
+                    <iframe src="https://www.google.com/maps?q=Pondok+Pesantren+Modern+Khafidul+Quran+Pemalang&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Pondok Pesantren Modern Khafidul Quran"></iframe>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="container-fluid pt-5">
-        <div class="container py-5">
-            <div class="row g-5 text-center text-md-start px-3">
-                <div class="col-lg-3 col-md-6">
-                    <img src="img/logo.png" alt="Logo" style="width: 50px;" class="mb-4">
-                    <p class="small">Mencetak generasi Qur'ani yang modern, berwawasan global, dan menjunjung tinggi nilai-nilai keislaman.</p>
-                </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="text-white mb-4">Tautan</h5>
-                    <div class="d-flex flex-column gap-2 small">
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>About us</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Careers</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>News & Articles</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Legal Notice</a>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="text-white mb-4">Bantuan</h5>
-                    <div class="d-flex flex-column gap-2 small">
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Help Center</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Contact Us</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Payment Center</a>
-                        <a href="#"><i class="fas fa-angle-right me-2"></i>Parent Community</a>
-                    </div>
-                </div>
-                <div class="col-lg-5 col-md-6">
-                    <h5 class="text-white mb-4">Informasi Kontak</h5>
-                    <p class="small mb-3"><i class="bi bi-geo-alt-fill text-danger me-3"></i>Jatirejo, Ampelgading, Pemalang</p>
-                    <p class="small mb-3"><i class="bi bi-telephone-fill text-danger me-3"></i>+62 878-3052-0112</p>
-                    <p class="small mb-0"><i class="bi bi-envelope-fill text-danger me-3"></i>ponpeskhafidulquran@gmail.com</p>
-                </div>
-            </div>
-        </div>
-        <div class="container border-top border-secondary py-4 text-center">
-            <p class="mb-0 small">Copyright &copy; 2026 <strong>M Fajri Maulana</strong>. All Rights Reserved.</p>
-        </div>
-    </footer>
+@include('web.layout.footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

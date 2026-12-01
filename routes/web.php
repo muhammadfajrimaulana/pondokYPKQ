@@ -41,6 +41,12 @@ Route::get('/foto', [App\Http\Controllers\Web\MenuController::class, 'foto'])
     ->name('foto');
 Route::get('/video', [App\Http\Controllers\Web\MenuController::class, 'video'])
     ->name('video');
+Route::get('/fasilitas', [App\Http\Controllers\Web\MenuController::class, 'fasilitas'])
+    ->name('fasilitas');
+Route::get('/prestasi-santri', [App\Http\Controllers\Web\MenuController::class, 'prestasi'])
+    ->name('prestasi');
+Route::get('/daftar-online', [App\Http\Controllers\Web\MenuController::class, 'daftar'])
+    ->name('daftar-online');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 

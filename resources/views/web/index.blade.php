@@ -24,6 +24,82 @@
 
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --light: #E8F5E9;
+        }
+
+        .text-primary {
+            color: #1B5E20 !important;
+        }
+
+        .bg-primary {
+            background: linear-gradient(135deg, #0B3D2E, #1B5E20) !important;
+        }
+
+        .border-primary {
+            border-color: #1B5E20 !important;
+        }
+
+        .bg-light {
+            background-color: #E8F5E9 !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14532D, #1B5E20);
+            border-color: #14532D;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active,
+        .btn-primary.active {
+            background: linear-gradient(135deg, #1B5E20, #14532D);
+            border-color: #0B3D2E;
+        }
+
+        .btn-outline-primary {
+            color: #1B5E20;
+            border-color: #1B5E20;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #1B5E20;
+            border-color: #1B5E20;
+            color: #fff;
+        }
+
+        a {
+            color: #14532D;
+        }
+
+        a:hover {
+            color: #0B3D2E;
+        }
+
+        @media (max-width: 991.98px) {
+            .site-header .navbar { padding-left: 1rem !important; padding-right: 1rem !important; padding-top: .75rem !important; padding-bottom: .75rem !important; }
+            .site-header .navbar-brand { flex: 1 1 auto; min-width: 0; gap: .5rem; }
+            .site-header .navbar-brand img { height: 40px !important; margin-right: .5rem !important; flex: 0 0 auto; }
+            .site-header .navbar-brand > div { min-width: 0; }
+            .site-header .navbar-brand span { font-size: .72rem !important; line-height: 1.2 !important; letter-spacing: .2px !important; }
+            .site-header .navbar-brand span:last-child { font-size: .9rem !important; }
+            .site-header .navbar-collapse { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid #e5e7eb; }
+            .site-header .navbar-nav { width: 100%; align-items: stretch !important; }
+            .site-header .navbar-nav .nav-link { padding: .6rem .75rem !important; margin-left: 0 !important; margin-right: 0 !important; border-radius: .5rem; }
+            .site-header .navbar-nav .dropdown { margin-left: 0 !important; margin-right: 0 !important; }
+            .site-header .navbar-nav .dropdown-menu { box-shadow: none; background: #f8faf8; margin: 0; padding: .25rem .5rem; }
+            .site-header .navbar-nav .dropdown-item { padding: .5rem .75rem; }
+            .site-header .navbar-nav .btn-primary { width: 100%; margin: .5rem 0 0 !important; }
+            .site-header .navbar-nav > .nav-link.ms-2 { margin-left: 0 !important; }
+        }
+        @media (max-width: 575.98px) {
+            .site-header .navbar-brand img { height: 34px !important; }
+            .site-header .navbar-brand span { font-size: .62rem !important; }
+            .site-header .navbar-brand span:last-child { font-size: .8rem !important; }
+        }
+    </style>
 </head>
 
 <body>
@@ -31,7 +107,7 @@
         class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner"></div>
     </div>
-    <div class="container-fluid px-5 d-none d-lg-block" style="background-color: #004b87;">
+    <div class="container-fluid px-5 d-none d-lg-block" style="background-color: #0B3D2E;">
         <div class="row gx-0">
             <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
                 <div class="d-inline-flex align-items-center" style="height: 40px;">
@@ -59,7 +135,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid position-relative p-0">
+    <div class="site-header container-fluid position-relative p-0">
         <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-5 py-3">
             <a href="{{ route('beranda') }}" class="navbar-brand p-0 d-flex align-items-center">
                 <img src="{{ asset('img/logo.png') }}" alt="Logo" style="height: 50px; width: auto;" class="me-3">
@@ -67,7 +143,7 @@
                     <span class="fw-bold text-primary text-uppercase d-block"
                         style="font-size: 0.9rem; letter-spacing: 0.5px;">PONDOK PESANTREN MODERN</span>
                     <span class="fw-bold text-dark text-uppercase"
-                        style="font-size: 1.1rem; color: #004b87 !important;">KHAFIDUL QURAN PEMALANG</span>
+                        style="font-size: 1.1rem; color: #0B3D2E !important;">KHAFIDUL QURAN PEMALANG</span>
                 </div>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -84,7 +160,8 @@
                         <div class="dropdown-menu m-0 border-0 shadow-sm">
                             <a href="{{ route('sejarah') }}" class="dropdown-item">Sejarah</a>
                             <a href="{{ route('visi') }}" class="dropdown-item">Visi Dan Misi</a>
-                            <a href="{{ route('pengurus') }}" class="dropdown-item">Data Pengurus</a>
+                            <a href="{{ route('pengurus') }}" class="dropdown-item">Struktur Kepengurusan</a>
+                            <a href="{{ route('fasilitas') }}" class="dropdown-item">Fasilitas</a>
                         </div>
                     </div>
 
@@ -125,6 +202,10 @@
                         </div>
                     </div>
 
+                    <a href="{{ route('prestasi') }}" class="nav-item nav-link fw-bold text-uppercase mx-1 {{ request()->routeIs('prestasi') ? 'text-primary active' : 'text-dark' }}" style="font-size: 0.85rem;">Prestasi</a>
+                    <a href="{{ route('contact') }}" class="nav-item nav-link fw-bold text-uppercase mx-1 {{ request()->routeIs('contact') ? 'text-primary active' : 'text-dark' }}" style="font-size: 0.85rem;">Kontak</a>
+                    <a href="{{ route('daftar-online') }}" class="btn btn-primary fw-bold text-uppercase ms-lg-2 px-4 py-2" style="font-size: 0.85rem; border-radius: 10px;">Daftar Online</a>
+
                     <a href="#" class="nav-item nav-link text-dark ms-2" data-bs-toggle="modal"
                         data-bs-target="#searchModal">
                         <i class="fa fa-search"></i>
@@ -156,7 +237,7 @@
     </div>
     <div class="modal fade" id="searchModal" tabindex="-1">
         <div class="modal-dialog modal-fullscreen">
-            <div class="modal-content" style="background: rgba(9, 30, 62, .7);">
+            <div class="modal-content" style="background: rgba(6, 40, 26, .85);">
                 <div class="modal-header border-0">
                     <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal"
                         aria-label="Close"></button>
@@ -221,10 +302,10 @@
             <img src="{{ asset('img/ahlan.png') }}" class="img-fluid mb-2" alt="Kaligrafi Ahlan Wa Sahlan"
                 style="width: 180px;">
             <h6 class="font-weight-bold text-uppercase mb-3"
-                style="color: #007bff; letter-spacing: 2px; font-size: 0.9rem;">
+                style="color: #1B5E20; letter-spacing: 2px; font-size: 0.9rem;">
                 Ahlan Wa Sahlan
             </h6>
-            <h2 class="mb-4" style="color: #091E3E; font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.5rem);">
+            <h2 class="mb-4" style="color: #1B5E20; font-weight: 700; font-size: clamp(1.5rem, 5vw, 2.5rem);">
                 PONDOK PESANTREN MODERN <br>KHAFIDUL QURAN PEMALANG
             </h2>
             <div class="row justify-content-center">
@@ -244,7 +325,7 @@
     </div>
     <div class="container mb-5">
         <div class="p-4 p-md-5 text-white shadow"
-            style="background: linear-gradient(135deg, #091E3E, #0083b0); border-radius: 24px; position: relative; overflow: hidden;">
+            style="background: linear-gradient(135deg, #0B3D2E, #2E7D32); border-radius: 24px; position: relative; overflow: hidden;">
             <div
                 style="position: absolute; right: -30px; top: -30px; width: 250px; height: 250px; background: rgba(255, 255, 255, 0.06); border-radius: 50%; pointer-events: none;">
             </div>
@@ -256,9 +337,9 @@
                 <div class="col-md-8 text-center text-md-start">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-2">
                         <span
-                            style="width: 6px; height: 6px; background-color: oklch(72.12% 0.14725 84.942); border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
+                            style="width: 6px; height: 6px; background-color: #4CAF50; border-radius: 50%; display: inline-block; margin-right: 8px;"></span>
                         <small class="text-uppercase fw-bold"
-                            style="color: #ffc107; font-size: 0.75rem; letter-spacing: 1px;">OFFICIAL PONPES MODERN
+                            style="color: #4CAF50; font-size: 0.75rem; letter-spacing: 1px;">OFFICIAL PONPES MODERN
                             KHAFIDUL QURAN 2026</small>
                     </div>
                     <h2 class="fw-bold mb-2"
@@ -272,10 +353,10 @@
                 <div class="col-md-4 text-center text-md-end mt-4 mt-md-0">
                     <a href="#" target="_blank"
                         class="btn btn-light px-4 py-2-5 fw-bold d-inline-flex align-items-center gap-3 shadow-sm border-0"
-                        style="color: #0083b0; font-size: 0.95rem; border-radius: 12px; transition: all 0.3s ease;">
+                        style="color: #0B3D2E; font-size: 0.95rem; border-radius: 12px; transition: all 0.3s ease;">
                         <span>Daftar Sekarang</span>
                         <span class="d-flex align-items-center justify-content-center text-white rounded-circle"
-                            style="width: 24px; height: 24px; background-color: #0083b0 !important;">
+                            style="width: 24px; height: 24px; background-color: #0B3D2E !important;">
                             <i class="bi bi-arrow-right-short" style="font-size: 1.2rem; line-height: 1;"></i>
                         </span>
                     </a>
@@ -283,7 +364,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid py-5 wow fadeInUp" style="background-color: #e1f1f7;" data-wow-delay="0.1s">
+    <div class="container-fluid py-5 wow fadeInUp" style="background-color: #E8F5E9;" data-wow-delay="0.1s">
         <div class="container py-5">
             <div class="row g-5 align-items-center">
                 <div class="col-lg-5 wow zoomIn" data-wow-delay="0.5s">
@@ -367,13 +448,13 @@
         </div>
     </div>
     <!-- Program Studi / Kurikulum Start -->
-    <div class="py-5" style="background-color: #f8fafd;">
+    <div class="py-5" style="background-color: #E8F5E9;">
         <div class="container py-4">
             <!-- Judul Section -->
             <div class="text-center mb-5">
-                <h2 class="fw-bold mb-1" style="color: #091E3E; font-size: 2.25rem;">Kurikulum Pendidikan Pesantren
+                <h2 class="fw-bold mb-1" style="color: #1B5E20; font-size: 2.25rem;">Kurikulum Pendidikan Pesantren
                 </h2>
-                <div class="mx-auto mt-2" style="width: 40px; height: 3px; background-color: #ffc107;"></div>
+                <div class="mx-auto mt-2" style="width: 40px; height: 3px; background-color: #4CAF50;"></div>
             </div>
 
             <!-- Grid dibuat lebar kesamping dengan g-5 -->
@@ -385,7 +466,7 @@
 
                         <!-- Elemen 1: Kotak Profil Kepala Sekolah (Diberi mb-4 agar memiliki jeda spasi dengan gambar bawah) -->
                         <div class="bg-white p-3 d-flex align-items-center gap-3 shadow-sm border-start border-4 mb-4"
-                            style="border-color: #ffc107 !important; border-radius: 16px;">
+                            style="border-color: #4CAF50 !important; border-radius: 16px;">
                             <div class="ps-2">
                                 <img src="{{ asset('img/profil.png') }}" alt="Kepala MTs"
                                     class="rounded-circle shadow-sm"
@@ -410,7 +491,7 @@
                             <!-- Detail Teks Deskripsi Lebar -->
                             <div class="card-body p-5 text-center">
                                 <div class="mb-4">
-                                    <h4 class="fw-bold mb-2" style="color: #091E3E; font-size: 1.4rem;">Madrasah
+                                    <h4 class="fw-bold mb-2" style="color: #1B5E20; font-size: 1.4rem;">Madrasah
                                         Tsanawiyah (MTs)</h4>
                                     <h5 class="text-muted mb-4" style="font-size: 1.1rem; font-weight: 500;">Majlis
                                         Dakwah Islamiyah</h5>
@@ -425,7 +506,7 @@
                                 <!-- Badge Akreditasi -->
                                 <div class="w-100 text-center mt-3">
                                     <span class="d-inline-block fw-bold py-2 px-4"
-                                        style="background-color: #fff9e6; color: #ffb300; font-size: 0.75rem; letter-spacing: 0.5px; border-radius: 8px; text-transform: uppercase;">
+                                        style="background-color: #E8F5E9; color: #2E7D32; font-size: 0.75rem; letter-spacing: 0.5px; border-radius: 8px; text-transform: uppercase;">
                                         JENJANG MTs - TERAKREDITASI B
                                     </span>
                                 </div>
@@ -441,7 +522,7 @@
 
                         <!-- Elemen 1: Kotak Profil Kepala Sekolah (Diberi mb-4 agar memiliki jeda spasi dengan gambar bawah) -->
                         <div class="bg-white p-3 d-flex align-items-center gap-3 shadow-sm border-start border-4 mb-4"
-                            style="border-color: #004b87 !important; border-radius: 16px;">
+                            style="border-color: #0B3D2E !important; border-radius: 16px;">
                             <div class="ps-2">
                                 <img src="{{ asset('img/profil.png') }}" alt="Kepala MA"
                                     class="rounded-circle shadow-sm"
@@ -465,7 +546,7 @@
                             <!-- Detail Teks Deskripsi Lebar -->
                             <div class="card-body p-5 text-center">
                                 <div class="mb-4">
-                                    <h4 class="fw-bold mb-2" style="color: #091E3E; font-size: 1.4rem;">Madrasah
+                                    <h4 class="fw-bold mb-2" style="color: #1B5E20; font-size: 1.4rem;">Madrasah
                                         Aliyah (MA)</h4>
                                     <h5 class="text-muted mb-4" style="font-size: 1.1rem; font-weight: 500;">Nasrullah
                                         Jatirejo</h5>
@@ -480,7 +561,7 @@
                                 <!-- Badge Akreditasi -->
                                 <div class="w-100 text-center mt-3">
                                     <span class="d-inline-block fw-bold py-2 px-4"
-                                        style="background-color: #e6f0fa; color: #004b87; font-size: 0.75rem; letter-spacing: 0.5px; border-radius: 8px; text-transform: uppercase;">
+                                        style="background-color: #C8E6C9; color: #0B3D2E; font-size: 0.75rem; letter-spacing: 0.5px; border-radius: 8px; text-transform: uppercase;">
                                         JENJANG MA - TERAKREDITASI B
                                     </span>
                                 </div>
@@ -596,7 +677,7 @@
             <div class="text-center mb-5">
                 <h2 class="fw-bold mb-3" style="font-size: clamp(1.8rem, 5vw, 2.3rem);">Kenapa Harus Memilih <br><span
                         class="text-primary"> Pondok Pesanten Khafidul Qur'an?</span></h2>
-                <div class="mx-auto" style="width: 50px; height: 3px; background: #ffc107;"></div>
+                <div class="mx-auto" style="width: 50px; height: 3px; background: #4CAF50;"></div>
             </div>
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -753,69 +834,7 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid text-light mt-5 wow fadeInUp" data-wow-delay="0.1s" style="background: #1a1a1a;">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <div class="d-flex align-items-center mb-4">
-                        <img src="{{ asset('img/logo.png') }}" alt="Logo" style="width: 40px;" class="me-2">
-                    </div>
-                    <p class="mb-4">Mencetak generasi Qur'ani yang modern, berwawasan global, dan menjunjung tinggi
-                        nilai-nilai keislaman.</p>
-                    <div class="d-flex">
-                        <a class="btn btn-danger btn-sm rounded-circle me-2" href="#"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-danger btn-sm rounded-circle me-2" href="#"><i
-                                class="fab fa-twitter"></i></a>
-                        <a class="btn btn-danger btn-sm rounded-circle me-2" href="#"><i
-                                class="fab fa-youtube"></i></a>
-                        <a class="btn btn-danger btn-sm rounded-circle" href="#"><i
-                                class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="text-white mb-4">Tautan</h5>
-                    <div class="d-flex flex-column justify-content-start">
-                        <a class="text-light mb-2 text-decoration-none" href="#">Profil</a>
-                        <a class="text-light mb-2 text-decoration-none" href="#">Akademik</a>
-                        <a class="text-light mb-2 text-decoration-none" href="#">Informasi</a>
-                        <a class="text-light mb-2 text-decoration-none" href="#">Database</a>
-                        <a class="text-light text-decoration-none" href="#">Galeri</a>
-                    </div>
-                </div>
-
-                <div class="col-lg-5 col-md-6">
-                    <h5 class="text-white mb-4">Informasi Kontak</h5>
-                    <p>Jangan ragu untuk menghubungi kami!</p>
-                    <div class="d-flex mb-2">
-                        <i class="bi bi-geo-alt-fill text-danger me-3"></i>
-                        <p class="mb-0">Jatirejo, Ampelgading, Pemalang</p>
-                    </div>
-                    <div class="d-flex mb-2">
-                        <i class="bi bi-telephone-fill text-danger me-3"></i>
-                        <p class="mb-0">082329117255</p>
-                    </div>
-                    <div class="d-flex mb-4">
-                        <i class="bi bi-envelope-fill text-danger me-3"></i>
-                        <p class="mb-0">ponpeskhafidulquran@gmail.com</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="container">
-            <div class="copyright border-top border-secondary py-4">
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <p class="mb-0">Copyright &copy; 2026 Fajri Maulana.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded back-to-top"><i
-            class="bi bi-arrow-up"></i></a>
+@include('web.layout.footer')
 
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
